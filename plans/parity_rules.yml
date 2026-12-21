@@ -1,0 +1,23 @@
+version: 1
+source_language: sml
+target_language: crystal
+
+# SML module names are not Crystal object owners, so match by canonical name.
+match_owner: false
+match_inherited: false
+
+source:
+  strip_namespace: []
+  strip_prefix: []
+  strip_accessor: false
+  type_map: {}
+
+target:
+  strip_namespace: []
+  strip_prefix: []
+  strip_accessor: false
+  type_map: {}
+
+renames: []
+consolidate: []
+owner_aliases: []

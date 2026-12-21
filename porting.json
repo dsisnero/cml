@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "source_root": "smlnj/libraries/cml/src",
+  "target_root": ".",
+  "inventory": {
+    "format": "sqlite",
+    "path": "plans/project"
+  },
+  "workflow": {
+    "planning": {
+      "reconciliation": {
+        "source": "plans/generated/parity/sml/source.entities.json",
+        "target": "plans/generated/parity/sml/target.entities.json",
+        "rules": "plans/parity_rules.yml"
+      },
+      "scope": "plans/inventory/sml_scope.json"
+    }
+  }
+}

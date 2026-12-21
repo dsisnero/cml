@@ -28,3 +28,6 @@
 
 # macOS AppleDouble sidecar files
 ._*
+
+# Porting live SQLite store
+/plans/project/

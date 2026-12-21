@@ -10,7 +10,9 @@ only the links needed for the current task.
 - **Last commit:** `942ca55` — `build: rely on Crystal default execution contexts`.
 - **Recent completed work:** parallel-safe event admission, opt-in tracing via
   `tracing.cr`, Crystal 1.21 execution-context defaults, split/combine harnesses,
-  and EXP-002 OnceChan (discarded; channel topology is not the bottleneck).
+  EXP-002 OnceChan (discarded; channel topology is not the bottleneck), and
+  porting parity adoption (`docs/porting.md`; 1,880 SML source declarations,
+  reconciliation report and Crystal target snapshots).
 
 ### Next up
 
@@ -28,6 +30,11 @@ Verified on 2026-12-20 (Crystal 1.22.3):
 
 - `make lint` — passes (format clean, 32 files inspected, 0 failures).
 - `make test` — 317 examples, 0 failures, 0 errors, 2 pending.
+- `porting audit --config porting.json --language sml` — ok (1,880 rows, 0
+  errors; discovery-only warning for 94 test-provider reports).
+- `porting reconcile --typed --config porting.json --source-language sml
+  --target-language crystal --target-include src` — 1,880 mappings (287
+  matched, 478 ambiguous, 1,115 unmapped; 1,203 `missing_signature` diagnostics).
 
 ## References
 
@@ -43,3 +50,5 @@ Verified on 2026-12-20 (Crystal 1.22.3):
   choose/select typing and overload history.
 - [`docs/development.md`](../docs/development.md) — repository layout,
   submodules, and workflow.
+- [`docs/porting.md`](../docs/porting.md) — porting parity workflow, ledger
+  files and local commands.
