@@ -1,3 +1,6 @@
+# Local agent/tool settings
+.claude/
+
 # /docs/
 /lib/
 /temp/

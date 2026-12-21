@@ -292,6 +292,5 @@ module CML
         return_val.call(f.call(input))
       end
     end
-
   end
 end

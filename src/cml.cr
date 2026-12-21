@@ -930,7 +930,7 @@ module CML
     end
 
     protected def memoize_force? : Bool
-      @events.all? { |event| event.memoize_force? }
+      @events.all?(&.memoize_force?)
     end
   end
 
@@ -1698,17 +1698,17 @@ module CML
       # between OS threads after a yield or blocking call.
       ::spawn { block.call }
     {% else %}
-    begin
-      ::spawn(same_thread: true) { block.call }
-    rescue ex : RuntimeError
-      msg = ex.message
-      if msg && msg.includes?("doesn't support same_thread:true")
-        # Parallel execution context currently doesn't support same_thread pinning.
-        ::spawn { block.call }
-      else
-        raise ex
+      begin
+        ::spawn(same_thread: true) { block.call }
+      rescue ex : RuntimeError
+        msg = ex.message
+        if msg && msg.includes?("doesn't support same_thread:true")
+          # Parallel execution context currently doesn't support same_thread pinning.
+          ::spawn { block.call }
+        else
+          raise ex
+        end
       end
-    end
     {% end %}
   end
 

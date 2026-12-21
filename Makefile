@@ -20,7 +20,22 @@ SKIP_HOW_TO := \
 	understanding_cmls_non-blocking_architecture_036.cr \
 	understanding_cmls_non-blocking_architecture_037.cr
 
-.PHONY: build-examples clean build-system check-how-to-examples analyze-how-to clean-how-to spec bench-directory-walker
+.PHONY: install update format lint test spec build-examples clean build-system check-how-to-examples analyze-how-to clean-how-to bench-directory-walker
+
+install:
+	shards install
+
+update:
+	shards update
+
+format:
+	$(CRYSTAL) tool format src spec
+
+lint:
+	$(CRYSTAL) tool format --check src spec
+	ameba src spec
+
+test: spec
 
 build-examples: $(CRYSTAL_CACHE_DIR) $(EXAMPLE_BINS) build-system
 
@@ -78,6 +93,8 @@ clean:
 	rm -f $(EXAMPLE_BINS)
 	@echo "Cleaning build_system directory..."
 	$(MAKE) -C $(EXAMPLE_DIR)/build_system clean
+	@echo "Cleaning temp directory..."
+	rm -rf ./temp/*
 	@echo "Note: Preserving extracted examples in $(HOW_TO_DIR) and other directories"
 
 spec: $(CRYSTAL_CACHE_DIR)

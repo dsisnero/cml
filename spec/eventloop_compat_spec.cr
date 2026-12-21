@@ -283,8 +283,6 @@ describe "CML EventLoop Compatibility" do
         end
         received = result.receive
         received.should be_nil # EOF
-
-
       ensure
         reader.try &.close
         writer.try &.close

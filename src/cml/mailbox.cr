@@ -42,7 +42,6 @@ module CML
         _, _, recv_tid = entry
         recv_tid.resume_fiber
       end
-
     end
 
     # Blocking receive

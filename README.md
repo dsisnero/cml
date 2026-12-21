@@ -274,12 +274,24 @@ end
 
 ## 7. Documentation
 
-* [**Overview & Architecture**](docs/overview.md) - Deep dive into event
-  semantics
+* [**Overview & Event Semantics**](docs/overview.md) - Deep dive into event
+  semantics and architecture
+* [**Architecture**](docs/architecture.md) - Core model and source layout
 * [**CML Manual (Crystal)**](docs/cml_manual.md) - Detailed reference mirroring
   the SML/NJ CML docs
+* [**SML/NJ CML Reference Docs**](docs/cml/README.md) - Adapted upstream
+  structure reference
 * [**Examples**](examples/) - Working code examples
 * [**Cookbook**](docs/cookbook.md) - Common idioms and patterns
+* [**Debugging Guide**](docs/debugging_guide.md) - Tracing and hang diagnosis
+* [**Benchmarking Guide**](docs/benchmarking_guide.md) - Running and
+  interpreting benchmarks
+* [**Development**](docs/development.md) - Repository structure and workflow
+* [**Coding Guidelines**](docs/coding-guidelines.md) - Runtime invariants and
+  style
+* [**Testing**](docs/testing.md) - Commands, flags, and test conventions
+* [**PR Workflow**](docs/pr-workflow.md) - Issue tracking and review checklist
+* [**Resuming Work**](docs/resuming.md) - Session resume checklist
 
 ---
 
@@ -295,7 +307,8 @@ CRYSTAL_CACHE_DIR=$PWD/.crystal-cache crystal spec -Dpreview_mt -Dexecution_cont
 
 ## 9. Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for development guidelines and
+See [docs/development.md](docs/development.md) for development guidelines,
+[docs/pr-workflow.md](docs/pr-workflow.md) for the contribution workflow, and
 [AGENTS.md](AGENTS.md) for AI agent contribution rules.
 
 ---

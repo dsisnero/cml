@@ -7,6 +7,8 @@ Globs:
 
 Excluded:
   - spec
+  - temp
+  - temp/**/*
   - lib
   - crystal
   - examples
